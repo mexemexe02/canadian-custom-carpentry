@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+    ============================================================================
+    Canadian Custom Carpentry — Professional Demo Website
+    Barrie, ON | 705-331-6168
+    Custom Carpentry & Woodworking
+    ============================================================================
+    Design: Etsy/Woodshop — Warm artisan, handcrafted feel
+    Fonts: Cormorant Garamond (headings) + Lato (body)
+    Accent: #d4893b (warm amber) | Background: #faf6f0 (warm cream)
+    ============================================================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Canadian Custom Carpentry — Professional custom carpentry and woodworking services in Barrie, ON. Custom furniture, kitchen cabinets, home renovations, trim & molding, built-in shelving, and wood restoration.">
+    <meta name="keywords" content="custom carpentry, woodworking, Barrie, Ontario, custom furniture, kitchen cabinets, home renovations, trim molding, built-in shelving, wood restoration">
+    <meta name="author" content="Canadian Custom Carpentry">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#d4893b">
+
+    <title>Canadian Custom Carpentry | Barrie, ON | 705-331-6168</title>
+
+    <!-- Google Fonts: Cormorant Garamond (headings) + Lato (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!--
+    ============================================================================
+    ALL CSS — Inline, Verbose, Handcrafted
+    ============================================================================
+    -->
+    <style>
+        /* ====================================================================
+           CSS CUSTOM PROPERTIES (Design Tokens)
+           ==================================================================== */
+        :root {
+            /* Primary Palette */
+            --color-amber: #d4893b;
+            --color-amber-light: #e8a85c;
+            --color-amber-dark: #b8732a;
+            --color-amber-glow: #f0c78e;
+
+            /* Background Tones */
+            --color-cream: #faf6f0;
+            --color-cream-warm: #f5efe5;
+            --color-cream-dark: #ebe3d6;
+            --color-parchment: #fdfaf5;
+
+            /* Wood Tones */
+            --color-wood-dark: #3d2817;
+            --color-wood-mid: #5c3d2e;
+            --color-wood-light: #8b6914;
+            --color-wood-warm: #6b4c3b;
+
+            /* Text Colors */
+            --color-text-primary: #2c2416;
+            --color-text-secondary: #5c4f3d;
+            --color-text-muted: #8a7e6b;
+            --color-text-light: #c4b9a6;
+
+            /* Neutral */
+            --color-white: #ffffff;
+            --color-off-white: #fdfbf7;
+            --color-border: #e0d5c5;
+            --color-border-light: #ede4d6;
+
+            /* Semantic */
+            --color-success: #5a8f4a;
+            --color-error: #c4554d;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(60, 40, 20, 0.08);
+            --shadow-md: 0 4px 16px rgba(60, 40, 20, 0.10);
+            --shadow-lg: 0 8px 32px rgba(60, 40, 20, 0.12);
+            --shadow-xl: 0 16px 48px rgba(60, 40, 20, 0.15);
+            --shadow-card: 0 2px 12px rgba(60, 40, 20, 0.07), 0 8px 24px rgba(60, 40, 20, 0.06);
+            --shadow-card-hover: 0 4px 20px rgba(60, 40, 20, 0.12), 0 12px 36px rgba(60, 40, 20, 0.08);
+
+            /* Typography */
+            --font-heading: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Lato', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+            /* Spacing Scale */
+            --space-2xs: 0.25rem;
+            --space-xs: 0.5rem;
+            --space-sm: 0.75rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            --space-5xl: 8rem;
+
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 24px;
+            --radius-round: 50%;
+
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms ease;
+            --transition-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+            /* Layout */
+            --max-width: 1200px;
+            --nav-height: 80px;
+        }
+
+        /* ====================================================================
+           CSS RESET & BASE STYLES
+           ==================================================================== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--color-text-primary);
+            background-color: var(--color-cream);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ====================================================================
+           SELECTION STYLING
+           ==================================================================== */
+        ::selection {
+            background-color: var(--color-amber);
+            color: var(--color-white);
+        }
+
+        ::-moz-selection {
+            background-color: var(--color-amber);
+            color: var(--color-white);
+        }
+
+        /* ====================================================================
+           SCROLLBAR STYLING
+           ==================================================================== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-cream-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-amber);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-amber-dark);
+        }
+
+        /* ====================================================================
+           TYPOGRAPHY
+           ==================================================================== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-text-primary);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+            font-weight: 500;
+        }
+
+        h4 {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: var(--space-md);
+            color: var(--color-text-secondary);
+        }
+
+        a {
+            color: var(--color-amber);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--color-amber-dark);
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        /* ====================================================================
+           UTILITY CLASSES
+           ==================================================================== */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: var(--space-xl);
+            padding-right: var(--space-xl);
+        }
+
+        .section-padding {
+            padding-top: var(--space-5xl);
+            padding-bottom: var(--space-5xl);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-amber);
+            margin-bottom: var(--space-md);
+            position: relative;
+        }
+
+        .section-subtitle::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: var(--color-amber);
+            margin: var(--space-sm) auto 0;
+            border-radius: 2px;
+        }
+
+        .section-title {
+            margin-bottom: var(--space-md);
+            color: var(--color-wood-dark);
+        }
+
+        .section-description {
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ====================================================================
+           BUTTON STYLES
+           ==================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            padding: 0.85rem 2rem;
+            border-radius: var(--radius-lg);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--color-amber);
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-amber-dark);
+            color: var(--color-white);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--color-amber);
+            border: 2px solid var(--color-amber);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-amber);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background-color: var(--color-white);
+            color: var(--color-wood-dark);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-white:hover {
+            background-color: var(--color-cream-warm);
+            color: var(--color-amber-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.6rem 1.4rem;
+            font-size: 0.8rem;
+        }
+
+        .btn i {
+            font-size: 0.9em;
+        }
+
+        /* ====================================================================
+           NAVIGATION
+           ==================================================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background-color: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border-light);
+            transition: all var(--transition-base);
+        }
+
+        .nav.scrolled {
+            box-shadow: var(--shadow-md);
+            background-color: rgba(250, 246, 240, 0.98);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-xl);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-wood-dark);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-logo i {
+            color: var(--color-amber);
+            font-size: 1.3rem;
+        }
+
+        .nav-logo:hover {
+            color: var(--color-amber-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            position: relative;
+            padding: var(--space-xs) 0;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-amber);
+            transition: width var(--transition-base);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--color-amber);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            color: var(--color-amber);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-phone:hover {
+            color: var(--color-amber-dark);
+        }
+
+        .nav-phone i {
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: var(--space-xs);
+            z-index: 1001;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background-color: var(--color-wood-dark);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .nav-mobile {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-cream);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2xl);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-base);
+        }
+
+        .nav-mobile.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .nav-mobile a {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-wood-dark);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-mobile a:hover {
+            color: var(--color-amber);
+        }
+
+        .nav-mobile .btn {
+            margin-top: var(--space-lg);
+        }
+
+        /* ====================================================================
+           HERO SECTION
+           ==================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+
+            /* Background image + multiply blend */
+            background-color: #3d2817;
+            background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: multiply;
+        }
+
+        /* Dark overlay for readability */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(20, 10, 5, 0.55) 0%,
+                rgba(30, 15, 8, 0.45) 50%,
+                rgba(20, 10, 5, 0.60) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: var(--space-2xl);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(212, 137, 59, 0.85);
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: var(--space-xl);
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-badge i {
+            margin-right: 0.4rem;
+        }
+
+        .hero-title {
+            color: var(--color-white);
+            margin-bottom: var(--space-lg);
+            text-shadow:
+                2px 2px 8px rgba(0, 0, 0, 0.70),
+                0 0 40px rgba(0, 0, 0, 0.40),
+                0 0 80px rgba(0, 0, 0, 0.20);
+            line-height: 1.1;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-amber-glow);
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.90);
+            margin-bottom: var(--space-2xl);
+            text-shadow:
+                1px 1px 4px rgba(0, 0, 0, 0.60),
+                0 0 20px rgba(0, 0, 0, 0.30);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            justify-content: center;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: var(--space-2xl);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: floatDown 2.5s ease-in-out infinite;
+            cursor: pointer;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-scroll i {
+            font-size: 1.1rem;
+        }
+
+        @keyframes floatDown {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+
+        /* ====================================================================
+           SERVICES SECTION
+           ==================================================================== */
+        .services {
+            background-color: var(--color-cream);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(
+                90deg,
+                var(--color-amber-dark),
+                var(--color-amber),
+                var(--color-amber-light),
+                var(--color-amber),
+                var(--color-amber-dark)
+            );
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        /* Artisan Service Card */
+        .service-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl) var(--space-xl);
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border-light);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--color-amber-dark),
+                var(--color-amber),
+                var(--color-amber-light)
+            );
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-slow);
+        }
+
+        .service-card:hover {
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-6px);
+            border-color: var(--color-amber-light);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-round);
+            background-color: var(--color-cream-warm);
+            color: var(--color-amber);
+            font-size: 1.8rem;
+            margin-bottom: var(--space-lg);
+            transition: all var(--transition-base);
+            border: 2px solid var(--color-border-light);
+        }
+
+        .service-card:hover .service-icon {
+            background-color: var(--color-amber);
+            color: var(--color-white);
+            border-color: var(--color-amber);
+            box-shadow: 0 8px 24px rgba(212, 137, 59, 0.30);
+            transform: scale(1.08);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-wood-dark);
+            margin-bottom: var(--space-sm);
+            transition: color var(--transition-fast);
+        }
+
+        .service-card:hover h3 {
+            color: var(--color-amber-dark);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-lg);
+            line-height: 1.6;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-amber);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .service-link i {
+            font-size: 0.75rem;
+            transition: transform var(--transition-fast);
+        }
+
+        .service-link:hover {
+            color: var(--color-amber-dark);
+        }
+
+        .service-link:hover i {
+            transform: translateX(4px);
+        }
+
+        /* Service Card Hover Glow */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(
+                circle,
+                rgba(212, 137, 59, 0.08) 0%,
+                transparent 70%
+            );
+            border-radius: var(--radius-round);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform var(--transition-slow);
+            pointer-events: none;
+        }
+
+        .service-card:hover::after {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        /* ====================================================================
+           ABOUT SECTION
+           ==================================================================== */
+        .about {
+            background-color: var(--color-parchment);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4xl);
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-2xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .about-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: var(--radius-2xl);
+            transition: transform var(--transition-slow);
+        }
+
+        .about-image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Decorative frame behind image */
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: 12px;
+            bottom: 12px;
+            border: 3px solid var(--color-amber);
+            border-radius: var(--radius-2xl);
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .about-image-wrapper img {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-content .section-subtitle {
+            text-align: left;
+        }
+
+        .about-content .section-subtitle::after {
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .about-content h2 {
+            margin-bottom: var(--space-lg);
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.8;
+        }
+
+        /* Highlight Stats */
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: var(--space-lg) var(--space-md);
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+            border-color: var(--color-amber-light);
+        }
+
+        .stat-number {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-amber);
+            line-height: 1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .stat-label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ====================================================================
+           TESTIMONIALS SECTION
+           ==================================================================== */
+        .testimonials {
+            background-color: var(--color-cream-warm);
+            position: relative;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-xl);
+        }
+
+        .testimonial-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border-light);
+            position: relative;
+            transition: all var(--transition-base);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-xl);
+            font-size: 2.5rem;
+            color: var(--color-amber-light);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: var(--space-md);
+            color: var(--color-amber);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--space-xl);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--color-border-light);
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-round);
+            background: linear-gradient(
+                135deg,
+                var(--color-amber),
+                var(--color-amber-dark)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: var(--font-heading);
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--color-wood-dark);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ====================================================================
+           CONTACT SECTION
+           ==================================================================== */
+        .contact {
+            background-color: var(--color-cream);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: var(--space-4xl);
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: var(--space-2xl);
+            background-color: var(--color-wood-dark);
+            border-radius: var(--radius-xl);
+            color: var(--color-text-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info h3 {
+            color: var(--color-white);
+            margin-bottom: var(--space-md);
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+        }
+
+        .contact-info p {
+            color: var(--color-text-light);
+            margin-bottom: var(--space-2xl);
+            font-size: 0.95rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .contact-detail-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-round);
+            background-color: rgba(212, 137, 59, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-amber);
+            font-size: 1rem;
+        }
+
+        .contact-detail-text h4 {
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail-text p,
+        .contact-detail-text a {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .contact-detail-text a:hover {
+            color: var(--color-amber-light);
+        }
+
+        .contact-hours {
+            margin-top: var(--space-2xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-hours h4 {
+            color: var(--color-white);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: var(--space-sm);
+        }
+
+        .contact-hours p {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--color-text-light);
+        }
+
+        /* Contact Form */
+        .contact-form-wrapper {
+            background-color: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--color-border-light);
+        }
+
+        .contact-form-wrapper h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--color-wood-dark);
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--space-xs);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--color-text-primary);
+            background-color: var(--color-cream-warm);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--color-amber);
+            background-color: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(212, 137, 59, 0.10);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-submit {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .form-submit .btn {
+            width: auto;
+        }
+
+        .form-note {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        /* ====================================================================
+           FOOTER
+           ==================================================================== */
+        .footer {
+            background-color: var(--color-wood-dark);
+            color: var(--color-text-light);
+            padding-top: var(--space-4xl);
+            padding-bottom: var(--space-xl);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: var(--space-3xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-white);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-brand p {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-heading {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-amber);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-amber-light);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        .footer-contact-item i {
+            color: var(--color-amber);
+            margin-top: 3px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .footer-contact-item a {
+            color: var(--color-text-light);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--color-amber-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        .footer-bottom a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--color-amber-light);
+        }
+
+        /* ====================================================================
+           BACK TO TOP BUTTON
+           ==================================================================== */
+        .back-to-top {
+            position: fixed;
+            bottom: var(--space-2xl);
+            right: var(--space-2xl);
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-round);
+            background-color: var(--color-amber);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: all var(--transition-base);
+            z-index: 900;
+            cursor: pointer;
+            border: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--color-amber-dark);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        /* ====================================================================
+           FORM SUCCESS MESSAGE
+           ==================================================================== */
+        .form-success {
+            display: none;
+            background-color: var(--color-cream-warm);
+            border: 2px solid var(--color-success);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            color: var(--color-success);
+            font-weight: 600;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        .form-success i {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-md);
+            display: block;
+        }
+
+        /* ====================================================================
+           ANIMATIONS
+           ==================================================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered animation delays for service cards */
+        .service-card:nth-child(1) { transition-delay: 0ms; }
+        .service-card:nth-child(2) { transition-delay: 100ms; }
+        .service-card:nth-child(3) { transition-delay: 200ms; }
+        .service-card:nth-child(4) { transition-delay: 300ms; }
+        .service-card:nth-child(5) { transition-delay: 400ms; }
+        .service-card:nth-child(6) { transition-delay: 500ms; }
+
+        /* ====================================================================
+           RESPONSIVE DESIGN — Tablet (max-width: 1024px)
+           ==================================================================== */
+        @media (max-width: 1024px) {
+            :root {
+                --space-5xl: 5rem;
+                --space-4xl: 4rem;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-lg);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-3xl);
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-lg);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-3xl);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-2xl);
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-mobile {
+                display: flex;
+            }
+
+            .nav-cta .btn {
+                display: none;
+            }
+        }
+
+        /* ====================================================================
+           RESPONSIVE DESIGN — Mobile (max-width: 768px)
+           ==================================================================== */
+        @media (max-width: 768px) {
+            :root {
+                --space-5xl: 4rem;
+                --space-4xl: 3rem;
+                --space-3xl: 2.5rem;
+                --nav-height: 68px;
+            }
+
+            .container {
+                padding-left: var(--space-lg);
+                padding-right: var(--space-lg);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-sm);
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-form-wrapper {
+                padding: var(--space-xl);
+            }
+
+            .form-submit {
+                flex-direction: column;
+            }
+
+            .form-submit .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-phone span {
+                display: none;
+            }
+
+            .back-to-top {
+                bottom: var(--space-lg);
+                right: var(--space-lg);
+                width: 42px;
+                height: 42px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ====================================================================
+           RESPONSIVE DESIGN — Small Mobile (max-width: 480px)
+           ==================================================================== */
+        @media (max-width: 480px) {
+            :root {
+                --space-5xl: 3rem;
+                --space-4xl: 2.5rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: var(--space-xs);
+            }
+
+            .stat-card {
+                padding: var(--space-md) var(--space-sm);
+            }
+
+            .stat-number {
+                font-size: 1.3rem;
+            }
+
+            .service-card {
+                padding: var(--space-xl) var(--space-lg);
+            }
+
+            .testimonial-card {
+                padding: var(--space-xl);
+            }
+
+            .contact-info {
+                padding: var(--space-xl);
+            }
+
+            .hero-content {
+                padding: var(--space-lg);
+            }
+
+            .nav-logo {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* ====================================================================
+           PRINT STYLES
+           ==================================================================== */
+        @media print {
+            .nav,
+            .hero-scroll,
+            .back-to-top,
+            .nav-toggle,
+            .nav-mobile {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                color: black;
+                font-size: 12pt;
+            }
+
+            .hero {
+                min-height: auto;
+                background: none !important;
+            }
+
+            .hero::before {
+                display: none;
+            }
+
+            .hero-title {
+                color: black;
+                text-shadow: none;
+            }
+
+            .hero-subtitle {
+                color: #333;
+                text-shadow: none;
+            }
+
+            .section-padding {
+                padding: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================================================================
+         NAVIGATION
+         ================================================================== -->
+    <nav class="nav" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-inner">
+            <!-- Logo -->
+            <a href="#" class="nav-logo" aria-label="Canadian Custom Carpentry Home">
+                <i class="fa-solid fa-hammer"></i>
+                Canadian Custom Carpentry
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <!-- CTA + Phone -->
+            <div class="nav-cta">
+                <a href="tel:+17053316168" class="nav-phone" aria-label="Call Canadian Custom Carpentry at 705-331-6168">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>705-331-6168</span>
+                </a>
+                <a href="#contact" class="btn btn-primary btn-sm">Get a Quote</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="nav-mobile" id="navMobile" role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
+        <a href="#home" data-nav-close>Home</a>
+        <a href="#services" data-nav-close>Services</a>
+        <a href="#about" data-nav-close>About</a>
+        <a href="#testimonials" data-nav-close>Reviews</a>
+        <a href="#contact" data-nav-close>Contact</a>
+        <a href="tel:+17053316168" class="btn btn-primary">
+            <i class="fa-solid fa-phone"></i> 705-331-6168
+        </a>
+    </div>
+
+    <!-- ==================================================================
+         HERO SECTION
+         ================================================================== -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fa-solid fa-star"></i> Barrie's Trusted Woodworkers
+            </span>
+            <h1 class="hero-title" id="hero-heading">
+                Canadian<br><em>Custom</em> Carpentry
+            </h1>
+            <p class="hero-subtitle">
+                Handcrafted woodworking and custom carpentry services in Barrie, Ontario.
+                From bespoke furniture to full home renovations — every piece tells a story,
+                built with skill, passion, and the finest Canadian materials.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-hammer"></i> Our Services
+                </a>
+                <a href="#contact" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.6); color: #fff;">
+                    <i class="fa-solid fa-envelope"></i> Request a Quote
+                </a>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="hero-scroll" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+            <span>Scroll</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         SERVICES SECTION
+         ================================================================== -->
+    <section class="services section-padding" id="services" aria-labelledby="services-heading">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">What We Build</span>
+                <h2 class="section-title" id="services-heading">Our Craftsmanship Services</h2>
+                <p class="section-description">
+                    Every project begins with your vision and ends with a piece that will be cherished
+                    for generations. Explore our full range of custom carpentry and woodworking services.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <!-- Service Card 1: Custom Furniture -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3>Custom Furniture</h3>
+                    <p>
+                        Bespoke tables, chairs, beds, and casegoods designed to your exact specifications.
+                        Each piece is handcrafted from premium hardwoods and finished to perfection.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <!-- Service Card 2: Kitchen Cabinets -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <h3>Kitchen Cabinets</h3>
+                    <p>
+                        Custom-built cabinetry that transforms your kitchen into a warm, functional
+                        gathering space. Solid wood construction with timeless, hand-applied finishes.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <!-- Service Card 3: Home Renovations -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h3>Home Renovations</h3>
+                    <p>
+                        Full-service interior renovations with a focus on custom woodwork. From
+                        flooring and wainscoting to complete room transformations and additions.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <!-- Service Card 4: Trim & Molding -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-ruler-combined"></i>
+                    </div>
+                    <h3>Trim &amp; Molding</h3>
+                    <p>
+                        Elegant crown molding, baseboards, wainscoting, and custom millwork that
+                        add character and architectural detail to every room in your home.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <!-- Service Card 5: Built-in Shelving -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <h3>Built-in Shelving</h3>
+                    <p>
+                        Floor-to-ceiling bookcases, media centers, and storage solutions built
+                        directly into your space. Maximize every inch with custom-designed shelving.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+                <!-- Service Card 6: Wood Restoration -->
+                <article class="service-card animate-on-scroll">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Wood Restoration</h3>
+                    <p>
+                        Bring antique furniture, heirloom pieces, and vintage woodwork back to life.
+                        Expert refinishing, repair, and conservation for cherished wooden items.
+                    </p>
+                    <a href="#contact" class="service-link">
+                        Inquire <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         ABOUT SECTION
+         ================================================================== -->
+    <section class="about section-padding" id="about" aria-labelledby="about-heading">
+        <div class="container">
+            <div class="about-grid">
+                <!-- About Image -->
+                <div class="about-image-wrapper animate-on-scroll">
+                    <img
+                        src="https://images.unsplash.com/photo-1581783898377-1c85bf937427?auto=format&fit=crop&w=800&q=80"
+                        alt="Custom woodworking craftsmanship in progress at Canadian Custom Carpentry workshop in Barrie, Ontario"
+                        loading="lazy"
+                        width="800"
+                        height="600"
+                    >
+                </div>
+
+                <!-- About Content -->
+                <div class="about-content">
+                    <span class="section-subtitle">Our Story</span>
+                    <h2 id="about-heading">Canadian Custom Carpentry</h2>
+                    <p class="about-text">
+                        Based in <strong>Barrie, Ontario</strong>, Canadian Custom Carpentry is dedicated to
+                        the art of fine woodworking. We believe that every home deserves the warmth,
+                        character, and enduring quality that only handcrafted wood can provide.
+                    </p>
+                    <p class="about-text">
+                        From the shores of <strong>Kempenfelt Bay</strong> to the communities across
+                        <strong>Simcoe County</strong>, we bring artisan-level craftsmanship to
+                        residential and commercial projects alike. Our work is rooted in traditional
+                        joinery techniques, complemented by modern precision — every cut, every joint,
+                        and every finish is executed with care and intention.
+                    </p>
+                    <p class="about-text">
+                        Whether you are envisioning a one-of-a-kind dining table, a complete kitchen
+                        renovation, or custom millwork throughout your home, we approach each commission
+                        as a collaboration. Your ideas, combined with our expertise, yield results that
+                        are as functional as they are beautiful.
+                    </p>
+
+                    <!-- Region-Based Highlight Stats -->
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">148,000<span style="font-size:0.6em;">+</span></span>
+                            <span class="stat-label">Barrie Residents Served</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">533,000<span style="font-size:0.6em;">+</span></span>
+                            <span class="stat-label">Simcoe County Population</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">16</span>
+                            <span class="stat-label">County Municipalities</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">90<span style="font-size:0.6em;"> km</span></span>
+                            <span class="stat-label">North of Toronto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         TESTIMONIALS SECTION
+         ================================================================== -->
+    <section class="testimonials section-padding" id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Client Reviews</span>
+                <h2 class="section-title" id="testimonials-heading">What Our Customers Say</h2>
+                <p class="section-description">
+                    Real feedback from homeowners across Barrie and Simcoe County who
+                    trusted us with their custom carpentry projects.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "We hired Canadian Custom Carpentry to build a full wall of built-in
+                        shelving for our living room, and the result is absolutely stunning.
+                        The craftsmanship is impeccable — every shelf is perfectly level, every
+                        joint seamless. It has completely transformed our home."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">MT</div>
+                        <div>
+                            <div class="testimonial-name">Michael T.</div>
+                            <div class="testimonial-role">Homeowner, Barrie South</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "From the initial consultation to the final installation, the team was
+                        professional, communicative, and deeply passionate about their work. Our
+                        custom kitchen cabinets are not only beautiful but built to last a lifetime.
+                        We could not be happier."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">SL</div>
+                        <div>
+                            <div class="testimonial-name">Sarah L.</div>
+                            <div class="testimonial-role">Homeowner, Innisfil</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "I had an antique oak dresser that had been in my family for three generations
+                        — it was in rough shape. Their wood restoration service brought it back to
+                        life. The finish matches the original perfectly. Truly exceptional work."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" aria-hidden="true">DR</div>
+                        <div>
+                            <div class="testimonial-name">David R.</div>
+                            <div class="testimonial-role">Homeowner, Orillia</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         CONTACT SECTION
+         ================================================================== -->
+    <section class="contact section-padding" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Get In Touch</span>
+                <h2 class="section-title" id="contact-heading">Let's Discuss Your Project</h2>
+                <p class="section-description">
+                    Ready to bring your vision to life? Reach out today for a free consultation
+                    and estimate. We serve Barrie, Simcoe County, and the surrounding region.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Contact Info Panel -->
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>
+                        We would love to hear about your project. Call us, send an email, or fill out
+                        the form — and we will get back to you within one business day.
+                    </p>
+
+                    <!-- Phone -->
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Phone</h4>
+                            <a href="tel:+17053316168">705-331-6168</a>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Email</h4>
+                            <a href="mailto:info@canadiancustomcarpentry.ca">info@canadiancustomcarpentry.ca</a>
+                        </div>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="contact-detail-text">
+                            <h4>Location</h4>
+                            <p>Barrie, Ontario, Canada</p>
+                            <p>Serving Simcoe County &amp; the GTA Corridor</p>
+                        </div>
+                    </div>
+
+                    <!-- Business Hours -->
+                    <div class="contact-hours">
+                        <h4><i class="fa-solid fa-clock" style="margin-right: 0.4rem;"></i> Business Hours</h4>
+                        <p>Monday – Friday: 8:00 AM – 6:00 PM</p>
+                        <p>Saturday: 9:00 AM – 3:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name <span style="color: var(--color-amber);">*</span></label>
+                                <input
+                                    type="text"
+                                    id="firstName"
+                                    name="firstName"
+                                    placeholder="Your first name"
+                                    required
+                                    autocomplete="given-name"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span style="color: var(--color-amber);">*</span></label>
+                                <input
+                                    type="text"
+                                    id="lastName"
+                                    name="lastName"
+                                    placeholder="Your last name"
+                                    required
+                                    autocomplete="family-name"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address <span style="color: var(--color-amber);">*</span></label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    required
+                                    autocomplete="email"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="(705) 555-0123"
+                                    autocomplete="tel"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service">Service Interested In</label>
+                            <select id="service" name="service">
+                                <option value="">— Select a Service —</option>
+                                <option value="custom-furniture">Custom Furniture</option>
+                                <option value="kitchen-cabinets">Kitchen Cabinets</option>
+                                <option value="home-renovations">Home Renovations</option>
+                                <option value="trim-molding">Trim &amp; Molding</option>
+                                <option value="built-in-shelving">Built-in Shelving</option>
+                                <option value="wood-restoration">Wood Restoration</option>
+                                <option value="other">Other / Multiple Services</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Project Details <span style="color: var(--color-amber);">*</span></label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Tell us about your project — what you are envisioning, your timeline, and any questions you may have..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-paper-plane"></i> Send Message
+                            </button>
+                            <span class="form-note">
+                                <i class="fa-solid fa-lock" style="margin-right: 4px;"></i>
+                                Your information is kept private and secure.
+                            </span>
+                        </div>
+                    </form>
+
+                    <!-- Success Message (hidden by default) -->
+                    <div class="form-success" id="formSuccess">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <strong>Thank you for your message!</strong>
+                        <p style="margin-top: 0.5rem; color: var(--color-text-secondary);">
+                            We have received your inquiry and will get back to you within one business day.
+                            For immediate assistance, please call <strong>705-331-6168</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h3>Canadian Custom Carpentry</h3>
+                    <p>
+                        Proudly serving Barrie, Simcoe County, and the Greater Golden Horseshoe
+                        with handcrafted custom carpentry and woodworking services. Every project
+                        built with integrity, skill, and a deep respect for the craft.
+                    </p>
+                </div>
+
+                <!-- Services Links -->
+                <div>
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Custom Furniture</a></li>
+                        <li><a href="#services">Kitchen Cabinets</a></li>
+                        <li><a href="#services">Home Renovations</a></li>
+                        <li><a href="#services">Trim &amp; Molding</a></li>
+                        <li><a href="#services">Built-in Shelving</a></li>
+                        <li><a href="#services">Wood Restoration</a></li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#contact">Request a Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+17053316168">705-331-6168</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:info@canadiancustomcarpentry.ca">info@canadiancustomcarpentry.ca</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Barrie, Ontario, Canada</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <span>
+                    &copy; <span id="currentYear">2026</span> Canadian Custom Carpentry. All rights reserved.
+                </span>
+                <span>
+                    Proudly serving Barrie, ON &amp; Simcoe County
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================================================================
+         BACK TO TOP BUTTON
+         ================================================================== -->
+    <button class="back-to-top" id="backToTop" aria-label="Scroll back to top of page" title="Back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- ==================================================================
+         ALL JAVASCRIPT — Inline, Vanilla
+         ================================================================== -->
+    <script>
+        /**
+         * ==================================================================
+         * Canadian Custom Carpentry — Interactive Functionality
+         * ==================================================================
+         * Features:
+         *   - Sticky navigation scroll effect
+         *   - Mobile menu toggle
+         *   - Smooth scroll for anchor links
+         *   - Active nav link highlighting on scroll
+         *   - Scroll-to-top button visibility
+         *   - Scroll-triggered animations (animate-on-scroll)
+         *   - Contact form handling with success message
+         *   - Dynamic copyright year
+         * ==================================================================
+         */
+
+        (function () {
+            'use strict';
+
+            /* ------------------------------------------------------------------
+               DOM References
+               ------------------------------------------------------------------ */
+            var navbar = document.getElementById('navbar');
+            var navToggle = document.getElementById('navToggle');
+            var navMobile = document.getElementById('navMobile');
+            var backToTop = document.getElementById('backToTop');
+            var contactForm = document.getElementById('contactForm');
+            var formSuccess = document.getElementById('formSuccess');
+            var currentYearSpan = document.getElementById('currentYear');
+            var navLinks = document.querySelectorAll('.nav-links a');
+            var mobileLinks = document.querySelectorAll('[data-nav-close]');
+            var animateElements = document.querySelectorAll('.animate-on-scroll');
+
+            /* ------------------------------------------------------------------
+               Set Current Year in Footer
+               ------------------------------------------------------------------ */
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            }
+
+            /* ------------------------------------------------------------------
+               Sticky Nav: Add shadow on scroll
+               ------------------------------------------------------------------ */
+            function handleNavScroll() {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+
+            /* ------------------------------------------------------------------
+               Back-to-Top Button Visibility
+               ------------------------------------------------------------------ */
+            function handleBackToTopVisibility() {
+                if (window.scrollY > 600) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+
+            /* ------------------------------------------------------------------
+               Active Nav Link Highlighting
+               ------------------------------------------------------------------ */
+            function updateActiveNavLink() {
+                var sections = document.querySelectorAll('section[id]');
+                var scrollPos = window.scrollY + 120;
+
+                sections.forEach(function (section) {
+                    var sectionTop = section.offsetTop;
+                    var sectionHeight = section.offsetHeight;
+                    var sectionId = section.getAttribute('id');
+
+                    if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                        navLinks.forEach(function (link) {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + sectionId) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Scroll-Triggered Animations (Intersection Observer)
+               ------------------------------------------------------------------ */
+            function setupScrollAnimations() {
+                if (!('IntersectionObserver' in window)) {
+                    /* Fallback: make all elements visible */
+                    animateElements.forEach(function (el) {
+                        el.classList.add('visible');
+                    });
+                    return;
+                }
+
+                var observer = new IntersectionObserver(
+                    function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    {
+                        threshold: 0.15,
+                        rootMargin: '0px 0px -40px 0px'
+                    }
+                );
+
+                animateElements.forEach(function (el) {
+                    observer.observe(el);
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Combined Scroll Handler
+               ------------------------------------------------------------------ */
+            function onScroll() {
+                handleNavScroll();
+                handleBackToTopVisibility();
+                updateActiveNavLink();
+            }
+
+            /* ------------------------------------------------------------------
+               Mobile Menu Toggle
+               ------------------------------------------------------------------ */
+            function openMobileMenu() {
+                navMobile.classList.add('open');
+                navToggle.classList.add('active');
+                navToggle.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                navMobile.classList.remove('open');
+                navToggle.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            function toggleMobileMenu() {
+                if (navMobile.classList.contains('open')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            }
+
+            if (navToggle) {
+                navToggle.addEventListener('click', toggleMobileMenu);
+            }
+
+            /* Close mobile menu when a link is clicked */
+            mobileLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    closeMobileMenu();
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               Back to Top Click
+               ------------------------------------------------------------------ */
+            if (backToTop) {
+                backToTop.addEventListener('click', function () {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Smooth Scroll for All Anchor Links
+               ------------------------------------------------------------------ */
+            document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+                anchor.addEventListener('click', function (e) {
+                    var targetId = this.getAttribute('href');
+                    if (targetId === '#') return; /* Skip bare # links */
+                    var target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            /* ------------------------------------------------------------------
+               Contact Form Handling
+               ------------------------------------------------------------------ */
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    /* Simple validation */
+                    var firstName = document.getElementById('firstName');
+                    var lastName = document.getElementById('lastName');
+                    var email = document.getElementById('email');
+                    var message = document.getElementById('message');
+                    var isValid = true;
+
+                    /* Reset validation styles */
+                    [firstName, lastName, email, message].forEach(function (field) {
+                        if (field) {
+                            field.style.borderColor = '';
+                        }
+                    });
+
+                    /* Check required fields */
+                    if (firstName && !firstName.value.trim()) {
+                        firstName.style.borderColor = 'var(--color-error)';
+                        isValid = false;
+                    }
+                    if (lastName && !lastName.value.trim()) {
+                        lastName.style.borderColor = 'var(--color-error)';
+                        isValid = false;
+                    }
+                    if (email && !email.value.trim()) {
+                        email.style.borderColor = 'var(--color-error)';
+                        isValid = false;
+                    } else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+                        email.style.borderColor = 'var(--color-error)';
+                        isValid = false;
+                    }
+                    if (message && !message.value.trim()) {
+                        message.style.borderColor = 'var(--color-error)';
+                        isValid = false;
+                    }
+
+                    if (!isValid) {
+                        /* Scroll to the first error */
+                        var firstError = document.querySelector(
+                            'input[style*="border-color"], textarea[style*="border-color"]'
+                        );
+                        if (firstError) {
+                            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            firstError.focus();
+                        }
+                        return;
+                    }
+
+                    /* Show success message, hide form */
+                    contactForm.style.display = 'none';
+                    formSuccess.classList.add('visible');
+
+                    /* Scroll to success message */
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                });
+            }
+
+            /* ------------------------------------------------------------------
+               Event Listeners
+               ------------------------------------------------------------------ */
+            window.addEventListener('scroll', onScroll, { passive: true });
+
+            /* ------------------------------------------------------------------
+               Initialize on DOM Ready
+               ------------------------------------------------------------------ */
+            function init() {
+                handleNavScroll();
+                handleBackToTopVisibility();
+                updateActiveNavLink();
+                setupScrollAnimations();
+            }
+
+            /* Run on load */
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+
+        })();
+    </script>
+
+</body>
+</html>
